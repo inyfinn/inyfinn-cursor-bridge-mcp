@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.7.5 - 2026-12-08 - adresy e-mail poza kodem strony
+
+### Security
+- Komunikat o spamie w formularzu Elementor (`Front_Overlays::message_for_record`) nie podaje już adresu skrzynki: odsyła do adresu ze strony Kontakt. Roboty zbierały adresy z odpowiedzi AJAX. Filtr `inyfinn_cursor_bridge_form_spam_message` nadal może dodać `{email}` świadomie.
+
+### Added
+- Instrukcje MCP: zasada właściciela „adresy e-mail nigdy w kodzie strony” (przycisk „Pokaż e-mail”, adres z REST po prawdziwym kliknięciu, w motywie potomnym i komunikatach błędów telefon albo „adres ze strony Kontakt”, kontrola curl jako gość).
+
 ## 1.7.4 - 2026-11-25 - silnik MCP Adapter 0.7.2
 
 ### Changed - silnik

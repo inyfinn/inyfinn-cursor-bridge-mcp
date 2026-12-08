@@ -269,7 +269,7 @@ final class Front_Overlays {
 			return;
 		}
 		$s       = self::settings();
-		$ver     = defined( 'INYFINN_CURSOR_BRIDGE_MCP_VERSION' ) ? INYFINN_CURSOR_BRIDGE_MCP_VERSION : '1.7.4';
+		$ver     = defined( 'INYFINN_CURSOR_BRIDGE_MCP_VERSION' ) ? INYFINN_CURSOR_BRIDGE_MCP_VERSION : '1.7.5';
 		$base    = plugin_dir_url( INYFINN_CURSOR_BRIDGE_MCP_FILE ) . 'assets/front/';
 		$dir     = plugin_dir_path( INYFINN_CURSOR_BRIDGE_MCP_FILE ) . 'assets/front/';
 		$css     = $dir . 'djacc-compact.css';
@@ -355,9 +355,10 @@ final class Front_Overlays {
 		$email = self::inbox_from_record( $record );
 		$en    = self::is_english_request();
 		if ( $en ) {
-			$tpl = 'We\'re sorry, but our systems flagged this activity as spam. Copy what you wrote and send it to {email} the usual way.';
+			$tpl = 'We\'re sorry, but our systems flagged this activity as spam. Copy what you wrote and send it to the e-mail address on our Contact page.';
 		} else {
-			$tpl = 'Przykro nam, ale nasze systemy wykryły tę aktywność jako spam. Skopiuj to, co jest napisane i' . "\u{00A0}" . 'wyślij nam na' . "\u{00A0}" . 'adres {email} tradycyjnym sposobem.';
+			// Adres nie trafia do odpowiedzi AJAX (roboty zbierają adresy z komunikatów błędów). Filtr może dodać {email} świadomie.
+			$tpl = 'Przykro nam, ale nasze systemy wykryły tę aktywność jako spam. Skopiuj to, co jest napisane, i' . "\u{00A0}" . 'wyślij na' . "\u{00A0}" . 'adres ze' . "\u{00A0}" . 'strony Kontakt.';
 		}
 		$tpl = apply_filters( 'inyfinn_cursor_bridge_form_spam_message', $tpl, $en ? 'en' : 'pl', $email, $record );
 		return str_replace( '{email}', $email, $tpl );

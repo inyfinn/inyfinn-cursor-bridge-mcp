@@ -76,6 +76,7 @@ final class Agent_Playbook {
 			'Database: db-query is read-only; write `{prefix}` for the table prefix (e.g. SELECT ID FROM {prefix}posts). Files: read-/write-wp-content-file (paths relative to wp-content); writes blocked by DISALLOW_FILE_EDIT → repair {action:"file_edit"} (install/update does it automatically).',
 			'After changes: purge-caches, then verify on the real page with ?nocache=<timestamp> and a screenshot before saying done.',
 			'Bare HTML "400 Bad Request" on write-wp-content-file = hosting firewall reading the body: resend as content_base64. Remove probe/temporary files with delete-wp-content-file (goes to the bridge trash).',
+			'E-mail addresses never in page code (owner rule, 8.12.2026): no address in HTML, inline JS, JSON-LD, public REST, feeds or form/AJAX error messages for guests. Show a "Pokaż e-mail" / "Show e-mail" button; the address comes from a REST call only after a real click (signed page token, per-IP limit). Inyfinn CMS plugin does this on every page; in child theme code, mu-plugins and error texts write the phone number or "the address on the Contact page", never the address. Check: curl the page as a guest and grep "@" = 0.',
 		);
 
 		return implode( "\n", $lines );
